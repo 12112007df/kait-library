@@ -18,21 +18,9 @@ class ReportService
             $totalFine = 0;
             foreach ($loans as $loan) {
                 if (strtotime($loan['due_at']) < strtotime(date('Y-m-d'))) {
-                    $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
-                    $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
-                    $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
-                    $fine = 0;
-                    if ($user['category'] == 'student') {
-                        $fine = $daysLate * 15;
-                    }
-                    $totalFine += $fine;
-                    $overdueBooks[] = [
-                        'title' => $book['title'],
-                        'inventory_number' => $copy['inventory_number'],
-                        'due_at' => $loan['due_at'],
-                        'days_late' => $daysLate,
-                        'fine' => $fine,
-                    ];
+                    $overdueBook = self::describeOverdueLoan($loan, $user['category']);
+                    $totalFine += $overdueBook['fine'];
+                    $overdueBooks[] = $overdueBook;
                 }
             }
             if (count($overdueBooks) > 0) {
@@ -44,6 +32,25 @@ class ReportService
             }
         }
         return $debtors;
+    }
+
+    private static function describeOverdueLoan($loan, $category)
+    {
+        $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
+        $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
+        $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
+        $fine = 0;
+        if ($category == 'student') {
+            $fine = $daysLate * 15;
+        }
+
+        return [
+            'title' => $book['title'],
+            'inventory_number' => $copy['inventory_number'],
+            'due_at' => $loan['due_at'],
+            'days_late' => $daysLate,
+            'fine' => $fine,
+        ];
     }
 
     /**

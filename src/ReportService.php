@@ -7,7 +7,7 @@ class ReportService
      */
     public static function debtors()
     {
-        $result = [];
+        $debtors = [];
         $users = Database::fetchAll("SELECT * FROM users WHERE role = 'reader' ORDER BY full_name");
         foreach ($users as $user) {
             $loans = Database::fetchAll(
@@ -36,14 +36,14 @@ class ReportService
                 }
             }
             if (count($overdueBooks) > 0) {
-                $result[] = [
+                $debtors[] = [
                     'user' => $user,
                     'books' => $overdueBooks,
                     'total_fine' => $totalFine,
                 ];
             }
         }
-        return $result;
+        return $debtors;
     }
 
     /**

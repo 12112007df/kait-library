@@ -11,7 +11,7 @@ class ReportService
         $users = Database::fetchAll("SELECT * FROM users WHERE role = 'reader' ORDER BY full_name");
         foreach ($users as $user) {
             $loans = Database::fetchAll(
-                'SELECT * FROM loans WHERE user_id = ? AND returned_at IS NULL',
+                'SELECT loans.*, copies.inventory_number, books.title FROM loans JOIN copies ON copies.id = loans.copy_id JOIN books ON books.id = copies.book_id WHERE loans.user_id = ? AND loans.returned_at IS NULL',
                 [$user['id']]
             );
             $overdueBooks = [];
@@ -36,8 +36,6 @@ class ReportService
 
     private static function describeOverdueLoan($loan, $category)
     {
-        $copy = Database::fetchOne('SELECT * FROM copies WHERE id = ?', [$loan['copy_id']]);
-        $book = Database::fetchOne('SELECT * FROM books WHERE id = ?', [$copy['book_id']]);
         $daysLate = floor((strtotime(date('Y-m-d')) - strtotime($loan['due_at'])) / 86400);
         $fine = 0;
         if ($category == 'student') {
@@ -45,8 +43,8 @@ class ReportService
         }
 
         return [
-            'title' => $book['title'],
-            'inventory_number' => $copy['inventory_number'],
+            'title' => $loan['title'],
+            'inventory_number' => $loan['inventory_number'],
             'due_at' => $loan['due_at'],
             'days_late' => $daysLate,
             'fine' => $fine,

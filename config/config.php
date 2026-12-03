@@ -28,7 +28,7 @@ $env = load_env(__DIR__ . '/../.env');
 
 define('APP_NAME', $env['APP_NAME'] ?? 'Библиотека КАИТ');
 define('APP_URL', $env['APP_URL'] ?? 'http://localhost/kait-library/public');
-define('APP_DEBUG', ($env['APP_DEBUG'] ?? 'true') === 'true');
+define('APP_DEBUG', ($env['APP_DEBUG'] ?? 'false') === 'true');
 
 define('DB_DRIVER', $env['DB_DRIVER'] ?? 'mysql');
 define('DB_HOST', $env['DB_HOST'] ?? 'localhost');
@@ -47,9 +47,8 @@ define('LOAN_DAYS_STUDENT', 14);
 define('LOAN_DAYS_TEACHER', 30);
 define('FINE_PER_DAY', 10);
 
-if (APP_DEBUG) {
-    ini_set('display_errors', 1);
-    error_reporting(E_ALL);
-}
+ini_set('display_errors', APP_DEBUG ? '1' : '0');
+ini_set('display_startup_errors', APP_DEBUG ? '1' : '0');
+error_reporting(E_ALL);
 
 date_default_timezone_set('Europe/Moscow');

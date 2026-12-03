@@ -1,0 +1,19 @@
+М09 — протокол запуска PHP 8.4.24
+
+Команда: php -l src/ReportService.php
+Результат: No syntax errors detected in src/ReportService.php
+
+Команда: php -l practice/m09/regression-harness.php
+Результат: No syntax errors detected in practice/m09/regression-harness.php
+
+Команда: php practice/m09/regression-harness.php
+T1 PASS — строк: 1, штраф: 45 руб.
+T2 PASS — строк: 0, штраф: 0 руб.
+T3 PASS — строк: 1, штраф: 0 руб.
+T4 PASS — строк: 0, штраф: 0 руб.
+T5 PASS — строк: 2, штраф: 60 руб.
+T6 PASS — строк: 0, штраф: 0 руб.
+ИТОГО: 6/6 проверок пройдено
+
+Среда: PHP 8.4.24. Данные синтетические. Database заменён тестовым классом.
+MySQL/MariaDB, HTTP-сервер и браузерный интерфейс не использовались.

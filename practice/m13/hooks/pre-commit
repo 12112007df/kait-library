@@ -1,0 +1,15 @@
+#!/bin/sh
+# Validate staged PHP blobs, not working-tree copies.
+set -eu
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.php' |
+  xargs -0 -r sh -c '
+    for path do
+      tmp=$(mktemp)
+      if ! git show ":$path" > "$tmp" || ! php -l "$tmp"; then
+        rm -f "$tmp"
+        printf "Rejected staged PHP: %s\n" "$path" >&2
+        exit 1
+      fi
+      rm -f "$tmp"
+    done
+  ' sh

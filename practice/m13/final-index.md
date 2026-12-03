@@ -15,6 +15,6 @@
 | М10 | [Исправления и оптимизация](https://github.com/12112007df/kait-library/tree/practice/m10/practice/m10) | [№ 13](https://github.com/12112007df/kait-library/pull/13) — open |
 | М11 | [Серверная проверка и CI](https://github.com/12112007df/kait-library/tree/practice/m11/practice/m11) | [№ 14](https://github.com/12112007df/kait-library/pull/14) — open |
 | М12 | [План инспекции](https://github.com/12112007df/kait-library/tree/practice/m12/practice/m12) | [№ 16](https://github.com/12112007df/kait-library/pull/16) — open |
-| М13 | [Клиентская проверка и итог](https://github.com/12112007df/kait-library/tree/practice/m13/practice/m13) | PR создаётся |
+| М13 | [Клиентская проверка и итог](https://github.com/12112007df/kait-library/tree/practice/m13/practice/m13) | [№ 17](https://github.com/12112007df/kait-library/pull/17) — open, Draft |
 
 Цепочка: М08 восстановление алгоритма → М09 рефакторинг → М10 тариф и JOIN → М11 серверная валидация и CI → М12 план инспекции → М13 клиентские ограничения и локальный хук. Индивидуальное задание и дневник подлежат сверке с руководителем; зачёт и слияние не подтверждены.

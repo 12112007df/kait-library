@@ -1,0 +1,10 @@
+Git 2.47.3; одноразовый локальный bare-репозиторий
+ git push origin work
+ * [new branch] work -> work
+work exit=0
+ git push origin HEAD:main
+remote: Direct update of main rejected
+ ! [remote rejected] HEAD -> main (pre-receive hook declined)
+main exit=1
+main: 56ae371b0a08c979fa957169a5cad3f249f5868b
+work: f60d74ef58b6a9ae2ac2b523188e6e38a2a6d1e7

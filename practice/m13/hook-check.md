@@ -1,0 +1,5 @@
+# Проверка pre-commit
+03.12.2026, отдельный локальный тестовый Git-репозиторий, Git 2.47.3, PHP 8.4.24. core.hooksPath=hooks. Хук идентичен опубликованному по логике, проверяет git show :path (индекс), не рабочий файл.
+Обычный коммит: exit=0, a34bf36. Индексированный ошибочный PHP, рабочая копия исправна: parse error, Rejected staged PHP: demo.php, exit=1. После git add исправленного файла: exit=0, 16cb394. Два коммита в истории.
+Повтор в пробном клоне: chmod +x practice/m13/hooks/pre-commit; git config --local core.hooksPath practice/m13/hooks; git add --chmod=+x practice/m13/hooks/pre-commit. Не заменять существующие хуки без проверки. GitHub API создаёт обычный файл; исполняемый бит нужно установить в клоне.
+CI М11 выполняется отдельно: PHP lint и Validator contract. Локальный хук не заменяет CI.

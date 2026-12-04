@@ -1,0 +1,9 @@
+#!/bin/sh
+# Server-side hook for a disposable bare repository.
+while read -r old new ref; do
+    if [ "$ref" = refs/heads/main ]; then
+        echo "Direct update of main rejected" >&2
+        exit 1
+    fi
+done
+exit 0
